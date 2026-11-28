@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087f75">
+  <meta name="description" content="Sorriso do Povo São Cristóvão, clínica odontológica no Jangurussu, Fortaleza.">
+  <title>Sorriso do Povo São Cristóvão | Clínica Odontológica</title>
+
+  <style>
+    :root {
+      --verde: #087f75;
+      --verde-escuro: #075d57;
+      --menta: #e9f7f4;
+      --texto: #183331;
+      --suave: #607572;
+      --branco: #ffffff;
+      --sombra: 0 14px 38px rgba(13, 67, 61, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      line-height: 1.6;
+      background: var(--branco);
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e8efed;
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--verde-escuro);
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--suave);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 21px;
+      background: var(--verde);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .button:hover {
+      background: var(--verde-escuro);
+      transform: translateY(-1px);
+    }
+
+    .button.secondary {
+      color: var(--verde-escuro);
+      background: white;
+      border: 1px solid #cfe4df;
+    }
+
+    .button.secondary:hover { background: var(--menta); }
+
+    .hero {
+      padding: 82px 0 76px;
+      background:
+        radial-gradient(ellipse at 85% 20%, #c9eee6 0, transparent 34%),
+        linear-gradient(120deg, #f2fbf8, #ffffff 68%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--verde);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.4rem);
+      line-height: 1.08;
+      margin: 14px 0 20px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      color: var(--suave);
+      font-size: 1.12rem;
+      max-width: 560px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .visual {
+      min-height: 350px;
+      border-radius: 30px;
+      background:
+        linear-gradient(145deg, rgba(7, 93, 87, 0.12), rgba(8, 127, 117, 0.02)),
+        url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1100&q=85")
+        center / cover;
+      box-shadow: var(--sombra);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rating-card {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      background: white;
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: var(--sombra);
+    }
+
+    .stars {
+      color: #e9a72e;
+      letter-spacing: 2px;
+    }
+
+    .rating-card small {
+      display: block;
+      color: var(--suave);
+    }
+
+    section { padding: 76px 0; }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.2;
+      margin: 8px 0 12px;
+    }
+
+    .muted { color: var(--suave); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 25px;
+      border: 1px solid #e5efec;
+      border-radius: 20px;
+      background: white;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      background: var(--menta);
+      color: var(--verde);
+      border-radius: 14px;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 { margin: 0 0 8px; }
+    .review-section { background: #f5faf8; }
+    .review { font-size: 1.05rem; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .contact-box {
+      background: var(--menta);
+      border-radius: 24px;
+      padding: 30px;
+    }
+
+    .contact-box p { margin: 8px 0 18px; }
+
+    .map {
+      width: 100%;
+      min-height: 330px;
+      border: 0;
+      border-radius: 24px;
+    }
+
+    footer {
+      padding: 26px 0;
+      background: #103b38;
+      color: #e8f6f3;
+      font-size: 0.9rem;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 8;
+      background: #19a86b;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .whatsapp-float:hover { background: #138d59; }
+
+    @media (max-width: 760px) {
+      .nav-links a:not(.button) { display: none; }
+      .hero { padding: 54px 0; }
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .visual { min-height: 280px; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        Sorriso do Povo
+        <span>São Cristóvão · Clínica odontológica</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+        <a class="button" href="https://wa.me/5585992371261">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Clínica odontológica em Fortaleza</div>
+          <h1>Cuide do seu sorriso com confiança.</h1>
+          <p>
+            A Sorriso do Povo São Cristóvão atende no bairro Jangurussu,
+            em Fortaleza. Entre em contato para saber mais e agendar seu atendimento.
+          </p>
+
+          <div class="actions">
+            <a class="button" href="https://wa.me/5585992371261">💬 Chamar no WhatsApp</a>
+            <a class="button secondary" href="tel:+5585992371261">📞 Ligar agora</a>
+          </div>
+        </div>
+
+        <div class="visual" role="img" aria-label="Imagem ilustrativa de atendimento odontológico">
+          <div class="rating-card">
+            <strong><span class="stars">★★★★★</span> 4,2/5</strong>
+            <small>Nota no Google · 100 avaliações</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Sorriso do Povo São Cristóvão</div>
+          <h2>Atendimento odontológico perto de você</h2>
+          <p class="muted">
+            Estamos na Avenida Castelo de Castro, no Jangurussu.
+            Fale com a clínica para confirmar os serviços disponíveis,
+            horários e condições de atendimento.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">📍</div>
+            <h3>Fácil de encontrar</h3>
+            <p class="muted">Av. Castelo de Castro, 441 — Jangurussu, Fortaleza - CE.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">💬</div>
+            <h3>Contato direto</h3>
+            <p class="muted">Ligue ou chame pelo WhatsApp para tirar dúvidas e consultar horários.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">⭐</div>
+            <h3>Avaliada por pacientes</h3>
+            <p class="muted">Nota 4,2 de 5 no Google, com 100 avaliações informadas no perfil.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="review-section" id="avaliacoes">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">O que dizem no Google</div>
+          <h2>Experiências de pacientes</h2>
+          <p class="muted">Nota geral: <strong>4,2 de 5</strong>, com 100 avaliações.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card review">
+            <div class="stars" aria-label="5 estrelas">★★★★★</div>
+            <p>“Clínica com ótimos profissionais, ótimo atendimento e uma estrutura excelente!”</p>
+          </article>
+
+          <article class="card review">
+            <div class="stars" aria-label="5 estrelas">★★★★★</div>
+            <p>“Bom atendimento, preços acessíveis com parcelamento.”</p>
+          </article>
+
+          <article class="card review">
+            <div class="stars">Google</div>
+            <p class="muted">Consulte as avaliações completas e recentes no perfil da clínica.</p>
+            <a
+              href="https://www.google.com/maps/place/Sorriso+do+Povo+S%C3%A3o+Cristov%C3%A3o/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Abrir perfil no Google Maps →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container contact-grid">
+        <div class="contact-box">
+          <div class="eyebrow">Visite ou entre em contato</div>
+          <h2>Estamos no Jangurussu</h2>
+
+          <p>
+            <strong>Endereço:</strong><br>
+            Av. Castelo de Castro, 441 — Conjunto São Cristóvão<br>
+            Jangurussu, Fortaleza - CE, 60866-681
+          </p>
+
+          <p>
+            <strong>Telefone:</strong><br>
+            <a href="tel:+5585992371261">(85) 99237-1261</a>
+          </p>
+
+          <p>
+            <strong>Horário:</strong><br>
+            Consulte a clínica para confirmar os horários de atendimento.
+          </p>
+
+          <div class="actions">
+            <a class="button" href="https://wa.me/5585992371261">💬 Chamar no WhatsApp</a>
+            <a class="button secondary" href="tel:+5585992371261">📞 Ligar agora</a>
+            <a
+              class="button secondary"
+              href="https://www.google.com/maps/dir/?api=1&destination=-3.833064,-38.5213818"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Como chegar</a>
+          </div>
+        </div>
+
+        <iframe
+          class="map"
+          title="Mapa da Sorriso do Povo São Cristóvão"
+          loading="lazy"
+          src="https://maps.google.com/maps?q=-3.833064,-38.5213818&z=16&output=embed"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Sorriso do Povo São Cristóvão</span>
+      <span>Clínica odontológica · Jangurussu, Fortaleza - CE</span>
+    </div>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/5585992371261"
+    aria-label="Fale com a clínica pelo WhatsApp"
+  >WhatsApp</a>
+</body>
+</html>
